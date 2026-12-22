@@ -1,0 +1,18 @@
+style:
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - reason: Take the time from an injected Clock.
+        value: java.lang.System.currentTimeMillis
+      - reason: Take the time from an injected Clock.
+        value: java.lang.System.nanoTime
+      - reason: Take the time from an injected Clock.
+        value: java.time.Instant.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.LocalDate.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.LocalTime.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.LocalDateTime.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.ZonedDateTime.now()
