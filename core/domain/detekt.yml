@@ -7,12 +7,70 @@ style:
       - reason: Take the time from an injected Clock.
         value: java.lang.System.nanoTime
       - reason: Take the time from an injected Clock.
+        value: java.util.Date.<init>()
+      - reason: Take the time from an injected Clock.
+        value: java.util.Calendar.getInstance
+      - reason: Take the time from an injected Clock.
+        value: java.util.GregorianCalendar.<init>()
+      - reason: Take the time from an injected Clock.
+        value: java.time.Clock.system
+      - reason: Take the time from an injected Clock.
+        value: java.time.Clock.systemDefaultZone
+      - reason: Take the time from an injected Clock.
+        value: java.time.Clock.systemUTC
+      - reason: Take the time from an injected Clock.
+        value: java.time.Clock.tickMillis
+      - reason: Take the time from an injected Clock.
+        value: java.time.Clock.tickMinutes
+      - reason: Take the time from an injected Clock.
+        value: java.time.Clock.tickSeconds
+      - reason: Take the time from an injected Clock.
         value: java.time.Instant.now()
       - reason: Take the time from an injected Clock.
         value: java.time.LocalDate.now()
       - reason: Take the time from an injected Clock.
+        value: java.time.LocalDate.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
         value: java.time.LocalTime.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.LocalTime.now(java.time.ZoneId)
       - reason: Take the time from an injected Clock.
         value: java.time.LocalDateTime.now()
       - reason: Take the time from an injected Clock.
+        value: java.time.LocalDateTime.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
+        value: java.time.OffsetDateTime.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.OffsetDateTime.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
+        value: java.time.OffsetTime.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.OffsetTime.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
         value: java.time.ZonedDateTime.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.ZonedDateTime.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
+        value: java.time.Year.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.Year.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
+        value: java.time.YearMonth.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.YearMonth.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
+        value: java.time.MonthDay.now()
+      - reason: Take the time from an injected Clock.
+        value: java.time.MonthDay.now(java.time.ZoneId)
+      - reason: Take the time from an injected Clock.
+        value: kotlin.time.Clock.System.now
+      - reason: Take the time from an injected Clock.
+        value: kotlin.time.TimeSource.Monotonic.markNow
+      - reason: Take the time from an injected Clock.
+        value: kotlin.time.measureTime
+      - reason: Take the time from an injected Clock.
+        value: kotlin.time.measureTimedValue
+      - reason: Take the time from an injected Clock.
+        value: kotlin.system.measureTimeMillis
+      - reason: Take the time from an injected Clock.
+        value: kotlin.system.measureNanoTime
