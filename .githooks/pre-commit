@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+status=0
+
+while IFS= read -r file; do
+  [ -f "$file" ] || continue
+  case "$file" in
+    *.kt|*.kts|*.java|*.gradle) kind=c ;;
+    *.xml) kind=xml ;;
+    *.sh|*.yml|*.yaml|*.toml|*.pro|*.properties|*/commit-msg|*/pre-commit) kind=hash ;;
+    *) continue ;;
+  esac
+
+  hits=$(git diff --cached -U0 -- "$file" | grep '^+' | grep -v '^+++' | sed 's/^+//' | awk -v kind="$kind" '
+    {
+      line = $0
+      gsub(/"([^"\\]|\\.)*"/, "\"\"", line)
+      if (kind == "c" && (line ~ /\/\/|\/\*/ || line ~ /^[[:space:]]*\*/)) print NR ": " $0
+      if (kind == "xml" && line ~ /<!--/) print NR ": " $0
+      if (kind == "hash" && line ~ /^[[:space:]]*#/ && line !~ /^#!/) print NR ": " $0
+    }')
+
+  if [ -n "$hits" ]; then
+    echo "pre-commit: comments are not allowed in $file" >&2
+    printf '%s\n' "$hits" | sed 's/^/  /' >&2
+    status=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACM)
+
+exit $status

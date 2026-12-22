@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+msg=$(grep -v '^#' "$1" | sed -e '/^[[:space:]]*$/d')
+lines=$(printf '%s\n' "$msg" | grep -c . || true)
+pattern='^(feat|fix|refactor|perf|test|docs|style|build|ci|chore)\([a-z0-9-]+\): [a-z0-9].*[^. ]$'
+
+if [ "$lines" -ne 1 ]; then
+  echo "commit-msg: exactly one line expected, got $lines" >&2
+  exit 1
+fi
+
+if ! printf '%s' "$msg" | grep -Eq "$pattern" || printf '%s' "$msg" | grep -q '\. '; then
+  echo "commit-msg: expected 'type(category): message' as one sentence, starting lowercase, with no trailing period" >&2
+  echo "  got: $msg" >&2
+  exit 1
+fi
+
+if printf '%s' "$msg" | grep -Eiq 'co-authored-by|generated with'; then
+  echo "commit-msg: attribution lines are not allowed" >&2
+  exit 1
+fi
