@@ -38,6 +38,8 @@ pitest {
 }
 
 dependencies {
+    api(libs.coroutines.core)
+
     testImplementation(platform(libs.junit5.bom))
     testImplementation(libs.junit5.jupiter)
     testRuntimeOnly(libs.junit5.launcher)
