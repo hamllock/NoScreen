@@ -26,6 +26,14 @@ interface TimedUnlockStore {
     )
 }
 
+interface PhoneState {
+    val isLocked: Boolean
+
+    val calls: Flow<Boolean>
+
+    fun mayShowCall(packageName: String): Boolean
+}
+
 interface DeviceApps {
     suspend fun launchable(): List<InstalledApp>
 

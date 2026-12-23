@@ -9,7 +9,7 @@ class PauseEnginePerfTest {
     @Test
     fun decidesWithinFiveMillisecondsWithHundredRules() {
         val rules = List(100) { rule -> PauseRule(packageNames = List(20) { "app.$rule.$it" }.toSet()) }
-        val engine = PauseEngine(FakeClock()).apply { useRules(rules) }
+        val engine = PauseEngine(FakeClock(), FakePhone()).apply { useRules(rules) }
         val median = List(101) { measureTime { engine.onAppInFront("app.99.19") } }.sorted()[50]
         assertTrue(median < 5.milliseconds, "median was $median")
     }

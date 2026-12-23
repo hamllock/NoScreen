@@ -1,7 +1,6 @@
 package com.marcvales.noscreen.watch
 
 import android.accessibilityservice.AccessibilityService
-import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -16,9 +15,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 class AppWatchService : AccessibilityService() {
     private val engine by lazy { container.engine }
@@ -27,6 +29,7 @@ class AppWatchService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
     private val recheck = Runnable { follow(engine.recheck()) }
     private var scope: CoroutineScope? = null
+    private var lastDecision: Decision = Decision.Allow()
 
     private val screenEvents =
         object : BroadcastReceiver() {
@@ -61,6 +64,12 @@ class AppWatchService : AccessibilityService() {
                         recheck.run()
                     }
                 }
+                launch {
+                    container.phone.calls.collectLatest { isInCall ->
+                        if (!isInCall) delay(CALL_HANDOVER)
+                        onCallChange()
+                    }
+                }
             }
     }
 
@@ -87,12 +96,17 @@ class AppWatchService : AccessibilityService() {
     }
 
     private fun onScreenInUse() {
-        if (getSystemService(KeyguardManager::class.java).isKeyguardLocked) return
         recheck.run()
         scope?.launch { engine.useProtectedApps(container.deviceApps.protectedApps()) }
     }
 
+    private fun onCallChange() {
+        val decision = engine.recheck()
+        if (decision is Decision.Allow || lastDecision is Decision.Allow) follow(decision)
+    }
+
     private fun follow(decision: Decision) {
+        lastDecision = decision
         handler.removeCallbacks(recheck)
         runCatching {
             when (decision) {
@@ -126,5 +140,9 @@ class AppWatchService : AccessibilityService() {
             unregisterReceiver(screenEvents)
         }
         scope = null
+    }
+
+    private companion object {
+        val CALL_HANDOVER = 2.seconds
     }
 }

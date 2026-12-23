@@ -44,6 +44,11 @@ class PauseActivity : ComponentActivity() {
             }
         }
         lifecycleScope.launch {
+            container.phone.calls.collect {
+                if (container.engine.isExcused(pause.packageName)) finishAndRemoveTask()
+            }
+        }
+        lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) {
                     refresh()

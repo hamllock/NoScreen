@@ -18,6 +18,7 @@ sealed interface Decision {
 
 class PauseEngine(
     private val clock: Clock,
+    private val phone: PhoneState,
     private val onFailure: (Throwable) -> Unit = {},
 ) {
     private var rules = emptyList<PauseRule>()
@@ -68,6 +69,8 @@ class PauseEngine(
             }
         }
 
+    fun isExcused(packageName: String): Boolean = phone.isLocked || phone.mayShowCall(packageName)
+
     fun recheck(): Decision =
         runCatching(::decide).getOrElse { failure ->
             onFailure(failure)
@@ -81,6 +84,7 @@ class PauseEngine(
         return when {
             packageName == null || rule == null || packageName == openUntilLeft -> Decision.Allow()
             unlockEnd != null && clock.instant() < unlockEnd -> Decision.Allow(recheckAt = unlockEnd)
+            isExcused(packageName) -> Decision.Allow()
             else -> Decision.Pause(packageName, rule)
         }
     }

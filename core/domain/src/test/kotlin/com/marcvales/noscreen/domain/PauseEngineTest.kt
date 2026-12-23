@@ -12,10 +12,11 @@ import java.time.ZoneId
 
 class PauseEngineTest {
     private val clock = FakeClock()
+    private val phone = FakePhone()
     private val rule = PauseRule(packageNames = setOf(SELECTED, OTHER_SELECTED))
     private val tenMinutes = UnlockLength.Minutes(10)
     private val engine =
-        PauseEngine(clock).apply {
+        PauseEngine(clock, phone).apply {
             useRules(listOf(rule))
             useProtectedApps(
                 ProtectedApps(passing = setOf(KEYBOARD, DIALER, SYSTEM_UI), leaving = setOf(LAUNCHER, SETTINGS)),
@@ -169,9 +170,31 @@ class PauseEngineTest {
     }
 
     @Test
+    fun pausesAnAppOpenedOverTheLockScreenOnlyOnceUnlocked() {
+        phone.isLocked = true
+        assertEquals(allowed, engine.onAppInFront(SELECTED))
+        phone.isLocked = false
+        assertEquals(paused, engine.recheck())
+    }
+
+    @Test
+    fun pausesACallingAppOnlyOnceTheCallIsOver() {
+        phone.callApp = SELECTED
+        assertEquals(allowed, engine.onAppInFront(SELECTED))
+        phone.callApp = null
+        assertEquals(paused, engine.recheck())
+    }
+
+    @Test
+    fun pausesOtherAppsDuringACall() {
+        phone.callApp = SELECTED
+        assertEquals(Decision.Pause(OTHER_SELECTED, rule), engine.onAppInFront(OTHER_SELECTED))
+    }
+
+    @Test
     fun allowsTheAppAndReportsWhenDecidingFails() {
         val failures = mutableListOf<Throwable>()
-        val failing = PauseEngine(BrokenClock, failures::add)
+        val failing = PauseEngine(BrokenClock, phone, failures::add)
         failing.useRules(listOf(rule))
         failing.restoreTimedUnlocks(mapOf(SELECTED to clock.now))
         assertEquals(allowed, failing.onAppInFront(SELECTED))

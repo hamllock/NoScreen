@@ -1,5 +1,6 @@
 package com.marcvales.noscreen.watch
 
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.pm.ActivityInfo
@@ -89,6 +90,16 @@ class AppWatchServiceTest {
         engine.useRules(listOf(PauseRule(packageNames = setOf(VIDEO))))
         ShadowLooper.idleMainLooper(1, TimeUnit.MINUTES)
         assertEquals(PauseActivity::class.java.name, nextActivity())
+    }
+
+    @Test
+    fun neverCoversTheLockScreen() {
+        val keyguard = shadowOf(app.getSystemService(KeyguardManager::class.java))
+        keyguard.setKeyguardLocked(true)
+        repeat(3) { open(VIDEO) }
+        assertEquals(0, covers())
+        assertNull(nextActivity())
+        keyguard.setKeyguardLocked(false)
     }
 
     @Test
