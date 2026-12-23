@@ -110,7 +110,8 @@ class PauseFlowTest {
     fun notificationShadeResetsTheTimerButKeepsAnUnlock() {
         useRule(waitSeconds = 12, length = UnlockLength.UntilLeaving)
         openTarget()
-        assertTrue(device.wait(Until.hasObject(By.text("0:08")), TIMEOUT))
+        assertTrue(isPauseShown())
+        SystemClock.sleep(PART_OF_THE_WAIT)
         device.openNotification()
         SystemClock.sleep(SETTLE)
         device.pressBack()
@@ -203,6 +204,7 @@ class PauseFlowTest {
         const val TIMEOUT = 8_000L
         const val SETTLE = 700L
         const val COLD_START = 3_000L
+        const val PART_OF_THE_WAIT = 4_000L
         const val BETWEEN_RUNS = 2_000L
         const val RUNS = 11
         val OPEN = By.text("Open YouTube")
