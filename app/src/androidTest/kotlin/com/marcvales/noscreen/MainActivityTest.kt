@@ -1,6 +1,8 @@
 package com.marcvales.noscreen
 
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -9,6 +11,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class MainActivityTest {
     @get:Rule
@@ -17,7 +20,7 @@ class MainActivityTest {
     @Test
     fun opensToHomeScreen() {
         assertEquals("com.marcvales.noscreen", compose.activity.packageName)
-        compose.onNodeWithText("noscreen").assertIsDisplayed()
-        compose.onNodeWithText("Your rules will appear here.").assertIsDisplayed()
+        compose.waitUntilAtLeastOneExists(hasText("noscreen"), timeoutMillis = 5_000)
+        compose.onNodeWithText("Wait before opening").assertIsDisplayed()
     }
 }

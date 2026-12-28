@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Noscreen" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.Noscreen.Pause">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

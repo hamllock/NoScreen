@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">noscreen</string>
-    <string name="home_empty">Your rules will appear here.</string>
+    <string name="watch_description">Lets noscreen see which app you open, so it can show the pause screen. It cannot read what is on your screen, and nothing leaves your phone.</string>
+    <string name="setup_watch_title">Pauses are off</string>
+    <string name="setup_watch_text">Turn on noscreen in the accessibility settings so it can see which app you open.</string>
+    <string name="setup_watch_action">Open settings</string>
+    <string name="setup_notify_title">Notifications are off</string>
+    <string name="setup_notify_text">Allow them so noscreen can tell you when it cannot pause an app.</string>
+    <string name="setup_notify_action">Allow</string>
+    <string name="wait_title">Wait before opening</string>
+    <string name="wait_label">Seconds</string>
+    <string name="amount_error">Enter a whole number from 1</string>
+    <string name="opens_automatically">Open the app when the wait ends</string>
+    <string name="unlock_title">After the wait, the app stays open</string>
+    <string name="unlock_until_leaving">Until I leave it</string>
+    <string name="unlock_timed">For a set time</string>
+    <string name="unlock_minutes_label">Minutes</string>
+    <string name="apps_title">Apps to pause</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_none">No apps found</string>
+    <string name="pause_title">Pause before %1$s</string>
+    <string name="pause_hint">The timer starts over if you look away.</string>
+    <string name="pause_ready">You can open it now.</string>
+    <string name="pause_open">Open %1$s</string>
+    <string name="pause_close">Close</string>
+    <string name="problem_channel">Problems</string>
+    <string name="problem_watch_title">noscreen cannot pause apps</string>
+    <string name="problem_watch_text">Its accessibility service is off. Tap to turn it on.</string>
+    <string name="problem_failed_title">noscreen could not pause an app</string>
+    <string name="problem_failed_text">Something went wrong, so the app opened as normal. Tap to open noscreen.</string>
 </resources>

@@ -89,13 +89,18 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(platform(libs.compose.bom))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
+    implementation(libs.coroutines.android)
 
     debugImplementation(libs.compose.ui.test.manifest)
 
     testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.androidx.test.junit)
     testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.coroutines.test)
     testImplementation(libs.junit4)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
@@ -104,5 +109,6 @@ dependencies {
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.uiautomator)
     androidTestImplementation(libs.compose.ui.test.junit4)
 }
